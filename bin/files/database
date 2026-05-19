@@ -1,0 +1,79 @@
+USE computer_lab_monitoring;
+
+-- Sample data for laboratories
+INSERT INTO laboratories (lab_name, location, capacity) VALUES
+('Main Computer Lab', 'Ground Floor, Building A', 30),
+('Advanced Computing Lab', 'First Floor, Building B', 25),
+('Programming Lab', 'Second Floor, Building A', 20),
+('Networking Lab', 'Ground Floor, Building C', 15);
+
+-- Sample data for users
+INSERT INTO users (username, password, full_name, role, email, contact_number) VALUES
+('admin1', SHA2('admin123', 256), 'John Anderson', 'Admin', 'john.anderson@email.com', '+1234567890'),
+('tech1', SHA2('tech123', 256), 'Sarah Wilson', 'Lab Technician', 'sarah.wilson@email.com', '+1234567891'),
+('inst1', SHA2('inst123', 256), 'Michael Brown', 'Instructor', 'michael.brown@email.com', '+1234567892'),
+('stud1', SHA2('stud123', 256), 'Emma Davis', 'Student', 'emma.davis@email.com', '+1234567893'),
+('tech2', SHA2('tech456', 256), 'Robert Johnson', 'Lab Technician', 'robert.johnson@email.com', '+1234567894'),
+('stud2', SHA2('stud456', 256), 'Lisa Thompson', 'Student', 'lisa.thompson@email.com', '+1234567895');
+
+-- Sample data for computers
+INSERT INTO computers (lab_id, hostname, ip_address, mac_address, specifications, status, purchase_date, warranty_expiry) VALUES
+(1, 'PC-MAIN-01', '192.168.1.101', '00:1A:2B:3C:4D:5E', 'Intel i7, 16GB RAM, 512GB SSD', 'Working', '2023-01-15', '2026-01-15'),
+(1, 'PC-MAIN-02', '192.168.1.102', '00:1A:2B:3C:4D:5F', 'Intel i7, 16GB RAM, 512GB SSD', 'Working', '2023-01-15', '2026-01-15'),
+(2, 'PC-ADV-01', '192.168.1.201', '00:1A:2B:3C:4D:6E', 'Intel i9, 32GB RAM, 1TB SSD', 'Working', '2023-02-20', '2026-02-20'),
+(2, 'PC-ADV-02', '192.168.1.202', '00:1A:2B:3C:4D:6F', 'Intel i9, 32GB RAM, 1TB SSD', 'Under Maintenance', '2023-02-20', '2026-02-20'),
+(3, 'PC-PROG-01', '192.168.1.301', '00:1A:2B:3C:4D:7E', 'Intel i5, 8GB RAM, 256GB SSD', 'Working', '2023-03-10', '2026-03-10'),
+(4, 'PC-NET-01', '192.168.1.401', '00:1A:2B:3C:4D:8E', 'Intel i7, 16GB RAM, 512GB SSD', 'Out of Order', '2023-04-05', '2026-04-05');
+
+-- Sample data for usage_logs
+INSERT INTO usage_logs (computer_id, user_id, login_time, logout_time, purpose) VALUES
+(1, 4, '2024-01-15 09:00:00', '2024-01-15 11:00:00', 'Programming Class'),
+(2, 6, '2024-01-15 09:00:00', '2024-01-15 11:30:00', 'Self-Study'),
+(3, 4, '2024-01-16 13:00:00', '2024-01-16 15:00:00', 'Project Work'),
+(1, 6, '2024-01-16 15:30:00', '2024-01-16 17:00:00', 'Assignment'),
+(5, 4, '2024-01-17 10:00:00', '2024-01-17 12:00:00', 'Programming Practice');
+
+-- Sample data for maintenance_records
+INSERT INTO maintenance_records (computer_id, technician_id, maintenance_type, description, maintenance_date, cost, status) VALUES
+(4, 2, 'Preventive', 'Regular cleaning and software updates', '2024-01-10', 50.00, 'Completed'),
+(6, 5, 'Corrective', 'Replace faulty power supply', '2024-01-12', 120.00, 'In Progress'),
+(2, 2, 'Preventive', 'System optimization and virus scan', '2024-01-14', 30.00, 'Completed'),
+(3, 5, 'Preventive', 'Memory upgrade and OS update', '2024-01-16', 200.00, 'Completed');
+
+-- Sample data for software_inventory
+INSERT INTO software_inventory (software_name, version, license_key, license_expiry) VALUES
+('Windows 11 Pro', '22H2', 'XXXXX-XXXXX-XXXXX-XXXXX-XXXXX', '2026-12-31'),
+('Microsoft Office', '2021', 'XXXXX-XXXXX-XXXXX-XXXXX-XXXXX', '2025-12-31'),
+('Adobe Creative Suite', '2024', 'XXXXX-XXXXX-XXXXX-XXXXX-XXXXX', '2025-06-30'),
+('Visual Studio', '2022', 'XXXXX-XXXXX-XXXXX-XXXXX-XXXXX', '2025-12-31'),
+('MATLAB', 'R2024a', 'XXXXX-XXXXX-XXXXX-XXXXX-XXXXX', '2025-12-31');
+
+-- Sample data for computer_software
+INSERT INTO computer_software (computer_id, software_id, installation_date) VALUES
+(1, 1, '2023-01-15'),
+(1, 2, '2023-01-15'),
+(1, 4, '2023-01-16'),
+(2, 1, '2023-01-15'),
+(2, 2, '2023-01-15'),
+(3, 1, '2023-02-20'),
+(3, 2, '2023-02-20'),
+(3, 3, '2023-02-21'),
+(3, 4, '2023-02-21'),
+(3, 5, '2023-02-21');
+
+-- Sample data for issues
+INSERT INTO issues (computer_id, reported_by, assigned_to, issue_type, description, priority, status, reported_date, resolved_date, resolution_notes) VALUES
+(4, 4, 2, 'Hardware', 'Computer not turning on', 'High', 'Resolved', '2024-01-12 09:15:00', '2024-01-12 11:30:00', 'Replaced faulty power supply'),
+(6, 6, 5, 'Hardware', 'No display output', 'High', 'In Progress', '2024-01-13 14:20:00', NULL, NULL),
+(2, 3, 2, 'Software', 'Microsoft Office not responding', 'Medium', 'Resolved', '2024-01-14 10:30:00', '2024-01-14 11:45:00', 'Repaired Office installation'),
+(5, 4, 5, 'Software', 'Slow system performance', 'Low', 'Open', '2024-01-15 13:45:00', NULL, NULL);
+
+-- Verify data insertion with some sample queries
+SELECT 'Laboratories Count: ' as '', COUNT(*) FROM laboratories;
+SELECT 'Computers Count: ' as '', COUNT(*) FROM computers;
+SELECT 'Users Count: ' as '', COUNT(*) FROM users;
+SELECT 'Usage Logs Count: ' as '', COUNT(*) FROM usage_logs;
+SELECT 'Maintenance Records Count: ' as '', COUNT(*) FROM maintenance_records;
+SELECT 'Software Count: ' as '', COUNT(*) FROM software_inventory;
+SELECT 'Computer Software Installations: ' as '', COUNT(*) FROM computer_software;
+SELECT 'Issues Count: ' as '', COUNT(*) FROM issues;
